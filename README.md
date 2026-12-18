@@ -1,4 +1,4 @@
-# KnightOS
+# Orbisnetlauncher
 
 A custom homebrew application that i am making for fun for the playstation 4 Orbisnet
 
