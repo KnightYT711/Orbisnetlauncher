@@ -1,6 +1,6 @@
 # KnightOS
 
-A custom homebrew application that i am making for fun for the playstation 4
+A custom homebrew application that i am making for fun for the playstation 4 Orbisnet
 
 # Status
 early development and need C learning
