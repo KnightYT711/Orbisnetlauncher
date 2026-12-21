@@ -22,7 +22,13 @@ bool Scene2D_Init(Scene2D *scene, size_t memSize, int numFrameBuffers)
     {
          printf("failed to initialize video output!");
         return false;
+        
     }
+    if (!initFlipQueue(scene))
+    {
+        return false;
+    }
+    return true;
     
 }
 bool initFlipQueue(Scene2D *scene)
@@ -30,6 +36,13 @@ bool initFlipQueue(Scene2D *scene)
     int rc;
 
     rc = sceKernelCreateEqueue(&scene->flipQueue, "homebrew flip queue");
+
+    if (rc < 0)
+    {
+        return false;
+    }
+
+    rc = sceVideoOutAddFlipEvent(scene->flipQueue, scene->video, 0);
 
     if (rc < 0)
     {
